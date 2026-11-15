@@ -1,0 +1,172 @@
+* { box-sizing: border-box; }
+
+:root {
+  color-scheme: dark;
+  --bg: #080d19;
+  --nav: #202a3b;
+  --nav-border: #334158;
+  --blue: #168df4;
+  --text: #e9eef8;
+  --muted: #9ba8bc;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 28px 16px;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 50% 43%, #17243a 0%, #0d1525 38%, #080d19 75%);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.page { width: min(100%, 760px); text-align: center; }
+h1 {
+  margin: 0 0 34px;
+  font-size: clamp(25px, 4vw, 38px);
+  line-height: 1.1;
+  letter-spacing: -1.4px;
+  color: #eaf2ff;
+  text-shadow: 0 0 22px #5b9bff35;
+}
+
+.demo-frame {
+  position: relative;
+  min-height: 330px;
+  border: 2px solid #ff8b2b;
+  background: linear-gradient(145deg, #101a2b, #0a1220);
+  box-shadow: 0 0 24px #ff8b2b12, inset 0 0 35px #0004;
+  padding: 88px 22px 55px;
+}
+
+.navigation {
+  --indicator-x: 0px;
+  --indicator-width: 43px;
+  position: relative;
+  z-index: 3;
+  width: min(100%, 465px);
+  height: 43px;
+  margin: 0 auto;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid #344158;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #273348, #1b2638);
+  box-shadow: 0 8px 19px #0008, inset 0 1px #ffffff12;
+}
+
+.active-indicator {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: var(--indicator-width);
+  height: 31px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #25a8ff, #0874df);
+  box-shadow: 0 0 13px #168df47a, inset 0 1px #ffffff4a;
+  transform: translateX(var(--indicator-x));
+  transition: transform .38s cubic-bezier(.2,.85,.25,1), width .38s ease;
+  pointer-events: none;
+}
+
+.nav-link {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  color: #c4cede;
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 600;
+  transition: color .2s ease;
+  outline: none;
+}
+.nav-link:hover, .nav-link:focus-visible, .nav-link.active { color: #fff; }
+
+.dropdown {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 465px);
+  height: 160px;
+  margin: 0 auto;
+  pointer-events: none;
+}
+.dropdown-panel {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  min-width: 116px;
+  padding: 8px 0;
+  border: 1px solid #344158;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #253146, #192438);
+  box-shadow: 0 12px 24px #0008, inset 0 1px #ffffff0c;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-7px) scale(.97);
+  transform-origin: top center;
+  transition: opacity .2s ease, transform .25s ease, visibility .2s;
+  pointer-events: auto;
+}
+.dropdown-panel a {
+  display: block;
+  padding: 7px 12px;
+  color: #bdc9dc;
+  text-align: left;
+  text-decoration: none;
+  font-size: 10px;
+  white-space: nowrap;
+  transition: color .18s, background .18s, padding-left .18s;
+}
+.dropdown-panel a:hover, .dropdown-panel a:focus-visible {
+  padding-left: 16px;
+  color: #fff;
+  background: #168df42b;
+  outline: none;
+}
+.dropdown-panel.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.comment-button {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  padding: 5px 9px;
+  border: 1px solid #ffffff22;
+  border-radius: 3px;
+  background: #f2f2f2;
+  color: #202020;
+  font-size: 9px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+.comment-button:hover { background: #dceeff; transform: translateX(-50%) translateY(-2px); }
+
+.helper { margin: 16px 0 0; color: #7f8da4; font-size: 11px; }
+
+@media (max-width: 520px) {
+  h1 { margin-bottom: 26px; }
+  .demo-frame { min-height: 290px; padding: 74px 10px 48px; }
+  .navigation { height: 40px; padding: 4px; }
+  .active-indicator { top: 4px; height: 30px; }
+  .nav-link { font-size: 9px; height: 30px; }
+  .dropdown { height: 140px; }
+  .dropdown-panel { min-width: 105px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}

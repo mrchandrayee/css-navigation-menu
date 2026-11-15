@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d19">
+  <title>CSS Navigation Menu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <h1>CSS Navigation Menu</h1>
+
+    <section class="demo-frame" aria-label="Animated navigation menu demo">
+      <nav class="navigation" aria-label="Main navigation">
+        <span class="active-indicator" aria-hidden="true"></span>
+        <a class="nav-link active" href="#home" data-menu="home">Home</a>
+        <a class="nav-link" href="#services" data-menu="services" aria-haspopup="true" aria-expanded="false">Services</a>
+        <a class="nav-link" href="#portfolio" data-menu="portfolio" aria-haspopup="true" aria-expanded="false">Portfolio</a>
+        <a class="nav-link" href="#resources" data-menu="resources" aria-haspopup="true" aria-expanded="false">Resources</a>
+        <a class="nav-link" href="#contact" data-menu="contact">Contact</a>
+      </nav>
+
+      <div class="dropdown" aria-live="polite">
+        <div class="dropdown-panel" data-panel="services">
+          <a href="#web-design">Web Design</a>
+          <a href="#ui-ux">UI / UX</a>
+          <a href="#mobile-apps">Mobile Apps</a>
+          <a href="#brand-identity">Brand Identity</a>
+        </div>
+        <div class="dropdown-panel" data-panel="portfolio">
+          <a href="#corporate">Corporate</a>
+          <a href="#ecommerce">E-commerce</a>
+          <a href="#dashboard">Dashboard</a>
+          <a href="#landing-page">Landing Page</a>
+        </div>
+        <div class="dropdown-panel" data-panel="resources">
+          <a href="#blog">Blog</a>
+          <a href="#tutorials">Tutorials</a>
+          <a href="#documentation">Documentation</a>
+        </div>
+      </div>
+
+      <button class="comment-button" type="button" id="commentButton">Comment "Navigation" for code</button>
+    </section>
+    <p class="helper">Hover or focus a menu item to explore the animated indicator and dropdown panels.</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
